@@ -1,0 +1,14 @@
+# Copy this file to local.properties (gitignored) and adjust paths for your machine.
+# Never commit local.properties or real signing credentials to version control.
+
+# Required: path to your local Android SDK installation
+sdk.dir=/path/to/android-sdk
+
+# Optional: Release APK signing configuration.
+# When omitted (or left blank), `./gradlew assembleRelease` still succeeds
+# and produces an unsigned Release APK.
+# Environment variables with the same names are also supported.
+# RELEASE_STORE_FILE=/path/to/release-keystore.jks
+# RELEASE_STORE_PASSWORD=your_store_password
+# RELEASE_KEY_ALIAS=your_key_alias
+# RELEASE_KEY_PASSWORD=your_key_password

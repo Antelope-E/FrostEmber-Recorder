@@ -1,0 +1,83 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in FrostEmber Recorder
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！**请勿在 Issue 中附带包含个人隐私的录屏文件、密钥、口令或敏感日志。**
+        Thanks for reporting! **Please do not attach private recordings, keys, passwords, or sensitive logs.**
+
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version / 应用版本
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Android Version / 系统版本
+      placeholder: e.g. Android 15 (API 35)
+    validations:
+      required: true
+
+  - type: input
+    id: device_model
+    attributes:
+      label: Device Model / 机型
+      placeholder: e.g. Pixel 8 / Xiaomi 14
+    validations:
+      required: true
+
+  - type: dropdown
+    id: video_codec
+    attributes:
+      label: Video Codec / 视频编码格式
+      options:
+        - H.264
+        - HEVC (H.265)
+        - AV1
+        - Default / Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capture_mode
+    attributes:
+      label: Capture Mode / 录制模式
+      options:
+        - Full screen / 全屏录制
+        - Single app / 单应用录制
+        - With watermark / 开启水印
+        - With front camera overlay / 开启前置镜头悬浮窗
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual Behavior / 预期与实际结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context / 补充说明（勿含隐私信息）
+    validations:
+      required: false

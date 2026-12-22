@@ -1,0 +1,32 @@
+name: Feature Request
+description: Suggest an improvement or new feature for FrostEmber Recorder
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出功能建议！请勿在提交内容中包含私人联系方式、隐私录像或凭证信息。
+        Feature suggestions are welcome! Please do not include personal contact info, private recordings, or credentials.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case or Problem / 场景或痛点
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望方案
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Target Android Version (Optional) / 相关系统版本（可选）
+      placeholder: e.g. Android 14+
+    validations:
+      required: false

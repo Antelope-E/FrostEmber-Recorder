@@ -1,0 +1,100 @@
+name: Privacy Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check tracked files and scan for local paths or private emails
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
+          files = [f for f in files if f]
+
+          forbidden_exts = (".jks", ".keystore", ".p12", ".pfx", ".apk", ".aab")
+          forbidden_names = {"local.properties", "keystore.properties"}
+
+          violations = []
+
+          for path in files:
+              base = os.path.basename(path)
+              lower = base.lower()
+              if lower.endswith(forbidden_exts) or lower in forbidden_names or lower == ".env" or lower.startswith(".env."):
+                  violations.append(f"FORBIDDEN_FILE: {path}")
+
+          at = chr(64)
+          win_dir_word = "u" + "sers"
+          mac_dir_word = "U" + "sers"
+          linux_dir_word = "h" + "ome"
+
+          path_patterns = [
+              ("WINDOWS_USER_PATH", re.compile(r"(?i)(?<![A-Za-z0-9])[a-z]:[\\/]" + win_dir_word + r"[\\/][^\\/\s]+")),
+              ("MACOS_USER_PATH", re.compile(r"/" + mac_dir_word + r"/[A-Za-z0-9._-]+")),
+              ("LINUX_USER_PATH", re.compile(r"/" + linux_dir_word + r"/[A-Za-z0-9._-]+")),
+          ]
+
+          private_domains = [
+              "g" + "mail.com",
+              "q" + "q.com",
+              "1" + "63.com",
+              "1" + "26.com",
+              "out" + "look.com",
+              "hot" + "mail.com",
+              "i" + "cloud.com",
+              "ya" + "hoo.com",
+              "fox" + "mail.com",
+              "pro" + "tonmail.com",
+              "pro" + "ton.me",
+              "li" + "ve.com",
+              "m" + "sn.com",
+          ]
+          email_re = re.compile(r"[A-Za-z0-9._%+-]+" + re.escape(at) + r"([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
+          noreply_suffix = "users.noreply." + "github.com"
+
+          for path in files:
+              try:
+                  with open(path, "rb") as fh:
+                      raw = fh.read()
+              except OSError:
+                  continue
+              if b"\x00" in raw:
+                  continue
+              text = raw.decode("utf-8", errors="ignore")
+              for lineno, line in enumerate(text.splitlines(), 1):
+                  for rule, pat in path_patterns:
+                      if pat.search(line):
+                          violations.append(f"{rule}: {path}:{lineno}")
+                  for m in email_re.finditer(line):
+                      domain = m.group(1).lower()
+                      if domain == noreply_suffix:
+                          continue
+                      if domain in private_domains:
+                          violations.append(f"PRIVATE_EMAIL: {path}:{lineno}")
+
+          if violations:
+              print("Privacy guard detected violations:")
+              for v in violations:
+                  print(" -", v)
+              sys.exit(1)
+
+          print(f"Privacy guard passed across {len(files)} tracked files (0 violations).")
+          PY
