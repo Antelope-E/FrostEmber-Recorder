@@ -6,7 +6,7 @@
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-green.svg)](LICENSE)
 [![Android CI](https://github.com/Antelope-E/FrostEmber-Recorder/actions/workflows/android.yml/badge.svg)](https://github.com/Antelope-E/FrostEmber-Recorder/actions/workflows/android.yml)
 
-一款使用 Kotlin 与 Jetpack Compose 开发的本地 Android 录屏应用，专注于流畅录制与克制的界面交互。
+一款使用 Kotlin 与 Jetpack Compose 开发的本地 Android 录屏应用，专注于流畅录制与简洁的界面交互。
 
 ---
 
